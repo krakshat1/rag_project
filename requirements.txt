@@ -1,0 +1,36 @@
+# Core RAG stack
+langchain-ollama==0.2.1   # local LLM via Ollama (default)
+langchain==0.3.7
+langchain-community==0.3.7
+langchain-chroma==0.1.4
+langchain-openai==0.2.9
+langchain-huggingface==0.1.2
+
+# Vector store
+chromadb==0.5.18
+
+# Embeddings (local, free)
+sentence-transformers==3.3.1
+
+# API
+fastapi==0.115.5
+uvicorn==0.32.1
+pydantic==2.10.2
+
+# HTTP
+requests==2.32.3
+httpx==0.28.0
+
+# Evaluation
+ragas==0.2.6
+datasets==3.1.0
+
+# LLM (OpenAI API - cheap GPT-3.5)
+openai==1.57.0
+
+# Experiment tracking
+wandb==0.19.1
+
+# Utilities
+python-dotenv==1.0.1
+tqdm==4.67.1
