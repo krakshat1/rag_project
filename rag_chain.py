@@ -71,6 +71,7 @@ def ask(
     db: FAISS,
     top_k: int = config.TOP_K,
     llm=None,
+    chunks: list[dict] | None = None,
 ) -> dict:
     """
     Full RAG pipeline: retrieve → build prompt → generate → return result.
@@ -89,8 +90,9 @@ def ask(
     if llm is None:
         llm = get_llm()
 
-    # 1. Retrieve relevant chunks
-    chunks = retrieve(question, db, top_k=top_k)
+    # 1. Retrieve relevant chunks (use pre-retrieved if supplied by caller)
+    if chunks is None:
+        chunks = retrieve(question, db, top_k=top_k)
     context = format_context(chunks)
 
     # 2. Build prompt
